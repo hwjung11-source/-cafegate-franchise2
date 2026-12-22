@@ -491,10 +491,11 @@
   (function () {
     if (window.parent === window) return;
     var last = 0;
-    function send() { var h = Math.ceil(document.body.getBoundingClientRect().height); if (Math.abs(h - last) < 2) return; last = h; window.parent.postMessage({ height: h }, '*'); }
+    function send(force) { var h = Math.ceil(document.body.getBoundingClientRect().height); if (force !== true && Math.abs(h - last) < 2) return; last = h; window.parent.postMessage({ height: h }, '*'); }
     window.addEventListener('load', send); window.addEventListener('resize', send);
     if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
-    setTimeout(send, 1500); setTimeout(send, 4000);
+    /* 바깥 페이지 수신 준비가 늦으면 첫 전송이 유실됨 → 초반에는 같은 높이라도 다시 보냄 */
+    [300, 800, 1500, 2500, 4000, 7000, 12000].forEach(function (ms) { setTimeout(function () { send(true); }, ms); });
   })();
 </script>
 </body>
