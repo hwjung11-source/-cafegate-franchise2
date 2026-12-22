@@ -246,7 +246,7 @@
 <!-- HERO -->
 <section class="hero">
   <div class="w">
-    <div class="lb r">Franchise Seminar 2026</div>
+    <div class="lb r">Franchise Seminar 2027</div>
     <h1 class="r d1">카페 창업,<br>감이 아니라 <em>구조</em>로<br>결정하세요.</h1>
     <p class="r d2">잘 되는 매장의 운영 노하우부터 창업 혜택까지, 본사가 직접 알려드립니다.<br>매출 구조와 운영 데이터를 숫자로 보고 결정하세요.</p>
     <div class="next r d3" id="next"><span class="k">다음 설명회</span></div>
@@ -445,14 +445,14 @@
 
 <script>
   /* ▼ 설명회 일정 — 날짜만 여기서 고치면 상단·하단 모두 자동 반영 (지난 날짜는 '종료', 가장 가까운 날은 '다음 설명회') */
-  var SESSIONS = ['2026-11-04', '2026-11-18', '2026-12-02', '2026-12-16'];
+  var SESSIONS = ['2027-01-06', '2027-01-20', '2027-02-03', '2027-02-24', '2027-03-10', '2027-03-24'];
   var TIME = '오전 11시';
   var START_HOUR = 11;   // 설명회 시작 시각 (이 시각이 지나면 '종료', 다음 날짜로 자동 이동)
   (function () {
     var W = ['일','월','화','수','목','금','토'];
     var now = new Date();
     var today = new Date(now); today.setHours(0,0,0,0);
-    var nextIdx = -1, t = '', n = '';
+    var nextIdx = -1, t = '', n = '', nCnt = 0;   // 상단 배지에는 가까운 4회까지만 표시
     SESSIONS.forEach(function (d, i) {
       var day = new Date(d + 'T00:00:00');
       var start = new Date(day); start.setHours(START_HOUR, 0, 0, 0);
@@ -465,7 +465,7 @@
       t += '<div class="tk' + (past ? ' past' : '') + (isNext ? ' next1' : '') + '"><div class="tk-top"><span class="tk-m">' + (day.getMonth()+1) + '월</span><span class="tk-tag">' + tag + '</span></div>'
          + '<div class="tk-d"><b>' + day.getDate() + '</b><span>일 (' + W[day.getDay()] + ')</span></div>'
          + '<div class="tk-b"><span>' + TIME + '</span><span>본사 2층</span></div></div>';
-      if (!past) n += '<b>' + (day.getMonth()+1) + '.' + ('0' + day.getDate()).slice(-2) + '<small>(' + W[day.getDay()] + ') ' + TIME.replace('오전 ','') + '</small></b>';
+      if (!past && nCnt++ < 4) n += '<b>' + (day.getMonth()+1) + '.' + ('0' + day.getDate()).slice(-2) + '<small>(' + W[day.getDay()] + ') ' + TIME.replace('오전 ','') + '</small></b>';
     });
     document.getElementById('tix').innerHTML = t;
     var nx = document.getElementById('gcNext');
